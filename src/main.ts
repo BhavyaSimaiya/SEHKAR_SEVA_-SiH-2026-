@@ -61,25 +61,25 @@ function setupWelcome() {
       if (language === 'hi') {
 
         document.querySelector('#tagline')!.textContent =
-          'भरोसेमंद सहायता। आपके पास।'
+          'à¤­à¤°à¥‹à¤¸à¥‡à¤®à¤‚à¤¦ à¤¸à¤¹à¤¾à¤¯à¤¤à¤¾à¥¤ à¤†à¤ªà¤•à¥‡ à¤ªà¤¾à¤¸à¥¤'
 
         document.querySelector('#language-label')!.textContent =
-          'भाषा चुनें'
+          'à¤­à¤¾à¤·à¤¾ à¤šà¥à¤¨à¥‡à¤‚'
 
         document.querySelector('#role-title')!.textContent =
-          'आप कौन हैं?'
+          'à¤†à¤ª à¤•à¥Œà¤¨ à¤¹à¥ˆà¤‚?'
 
         document.querySelector('#customer-title')!.textContent =
-          'ग्राहक'
+          'à¤—à¥à¤°à¤¾à¤¹à¤•'
 
         document.querySelector('#customer-description')!.textContent =
-          'सेवा बुक करें'
+          'à¤¸à¥‡à¤µà¤¾ à¤¬à¥à¤• à¤•à¤°à¥‡à¤‚'
 
         document.querySelector('#worker-title')!.textContent =
-          'कामगार'
+          'à¤•à¤¾à¤®à¤—à¤¾à¤°'
 
         document.querySelector('#worker-description')!.textContent =
-          'काम खोजें'
+          'à¤•à¤¾à¤® à¤–à¥‹à¤œà¥‡à¤‚'
 
       } else {
 
@@ -217,9 +217,9 @@ function openWorkerHome() {
 
       alert(
         'Notifications\n\n' +
-        '🔔 2 new service requests\n' +
-        '💰 Payment of ₹450 received\n' +
-        '⭐ You received a 5-star rating'
+        'ðŸ”” 2 new service requests\n' +
+        'ðŸ’° Payment of â‚¹450 received\n' +
+        'â­ You received a 5-star rating'
       )
 
     }
@@ -241,9 +241,9 @@ function openWorkerHome() {
       alert(
         'Worker Profile\n\n' +
         'Rajesh Kumar\n' +
-        '⚡ Electrician\n' +
-        '⭐ 4.8 Rating\n' +
-        '🛠️ 8 Years Experience'
+        'âš¡ Electrician\n' +
+        'â­ 4.8 Rating\n' +
+        'ðŸ› ï¸ 8 Years Experience'
       )
 
     }
@@ -268,7 +268,7 @@ function openWorkerHome() {
           alert(
             'Service Request\n\n' +
             'Customer request details will appear here.\n\n' +
-            'Estimated earning: ₹350–₹500'
+            'Estimated earning: â‚¹350â€“â‚¹500'
           )
 
         }
@@ -292,8 +292,8 @@ function openWorkerHome() {
 
       alert(
         'Job Tracking\n\n' +
-        '📍 Customer location: 2.4 km away\n' +
-        '🚗 Estimated arrival: 12 minutes'
+        'ðŸ“ Customer location: 2.4 km away\n' +
+        'ðŸš— Estimated arrival: 12 minutes'
       )
 
     }
@@ -331,9 +331,9 @@ function openWorkerHome() {
 
         alert(
           'Earnings\n\n' +
-          'Today: ₹1,250\n' +
-          'This week: ₹6,840\n' +
-          'Pending: ₹850'
+          'Today: â‚¹1,250\n' +
+          'This week: â‚¹6,840\n' +
+          'Pending: â‚¹850'
         )
 
       }
@@ -350,7 +350,7 @@ function openWorkerHome() {
 
         alert(
           'Availability\n\n' +
-          'Today: 9:00 AM – 7:00 PM\n' +
+          'Today: 9:00 AM â€“ 7:00 PM\n' +
           'Status: Available'
         )
 
@@ -404,7 +404,7 @@ function openWorkerHome() {
 
         alert(
           'Earnings\n\n' +
-          'Total earnings this week: ₹6,840'
+          'Total earnings this week: â‚¹6,840'
         )
 
       }
@@ -422,8 +422,8 @@ function openWorkerHome() {
         alert(
           'Profile\n\n' +
           'Rajesh Kumar\n' +
-          '⚡ Electrician\n' +
-          '⭐ 4.8'
+          'âš¡ Electrician\n' +
+          'â­ 4.8'
         )
 
       }
@@ -461,9 +461,9 @@ function openWorkerHome() {
 
         alert(
           'Recent Earnings\n\n' +
-          'Today: ₹1,250\n' +
-          'Yesterday: ₹850\n' +
-          'This Week: ₹6,840'
+          'Today: â‚¹1,250\n' +
+          'Yesterday: â‚¹850\n' +
+          'This Week: â‚¹6,840'
         )
 
       }
@@ -651,7 +651,7 @@ function openWorkerAuth() {
       if (status) {
 
         status.textContent =
-          '✓ Aadhaar verification OTP sent.'
+          'âœ“ Aadhaar verification OTP sent.'
 
       }
 
@@ -735,7 +735,7 @@ function openWorkerAuth() {
         if (status) {
 
           status.textContent =
-            '✓ Aadhaar verified successfully.'
+            'âœ“ Aadhaar verified successfully.'
 
         }
 
@@ -953,27 +953,27 @@ function openWorkerAuth() {
 
         if (heading)
           heading.textContent =
-            'कामगार पंजीकरण'
+            'à¤•à¤¾à¤®à¤—à¤¾à¤° à¤ªà¤‚à¤œà¥€à¤•à¤°à¤£'
 
         if (subtitle)
           subtitle.textContent =
-            'अपनी पेशेवर प्रोफ़ाइल बनाएं'
+            'à¤…à¤ªà¤¨à¥€ à¤ªà¥‡à¤¶à¥‡à¤µà¤° à¤ªà¥à¤°à¥‹à¤«à¤¼à¤¾à¤‡à¤² à¤¬à¤¨à¤¾à¤à¤‚'
 
         if (basicHeading)
           basicHeading.textContent =
-            'व्यक्तिगत जानकारी'
+            'à¤µà¥à¤¯à¤•à¥à¤¤à¤¿à¤—à¤¤ à¤œà¤¾à¤¨à¤•à¤¾à¤°à¥€'
 
         if (identityHeading)
           identityHeading.textContent =
-            'पहचान सत्यापन'
+            'à¤ªà¤¹à¤šà¤¾à¤¨ à¤¸à¤¤à¥à¤¯à¤¾à¤ªà¤¨'
 
         if (workHeading)
           workHeading.textContent =
-            'व्यावसायिक जानकारी'
+            'à¤µà¥à¤¯à¤¾à¤µà¤¸à¤¾à¤¯à¤¿à¤• à¤œà¤¾à¤¨à¤•à¤¾à¤°à¥€'
 
         if (paymentHeading)
           paymentHeading.textContent =
-            'भुगतान विवरण'
+            'à¤­à¥à¤—à¤¤à¤¾à¤¨ à¤µà¤¿à¤µà¤°à¤£'
 
       } else {
 
@@ -1634,7 +1634,7 @@ function openPayment() {
                 )
 
               if (radio) {
-                radio.textContent = '○'
+                radio.textContent = 'â—‹'
               }
 
             }
@@ -1653,7 +1653,7 @@ function openPayment() {
 
 
           if (radio) {
-            radio.textContent = '●'
+            radio.textContent = 'â—'
           }
 
 
@@ -1673,7 +1673,7 @@ function openPayment() {
             } else {
 
               payButton.textContent =
-                'Pay ₹320'
+                'Pay â‚¹320'
 
             }
 
@@ -1734,7 +1734,7 @@ function openPayment() {
         <div class="payment-success-page">
 
           <div class="payment-success-icon">
-            ✓
+            âœ“
           </div>
 
           <h1>
@@ -1742,7 +1742,7 @@ function openPayment() {
           </h1>
 
           <p>
-            Your payment of ₹320 has been processed successfully.
+            Your payment of â‚¹320 has been processed successfully.
           </p>
 
           <div class="payment-success-card">
@@ -1759,7 +1759,7 @@ function openPayment() {
 
             <div>
               <span>Amount Paid</span>
-              <strong>₹320</strong>
+              <strong>â‚¹320</strong>
             </div>
 
             <div>
@@ -2174,7 +2174,7 @@ function openBulkBooking() {
 
 
   // ===============================
-  // STEP 1 → STEP 2
+  // STEP 1 â†’ STEP 2
   // ===============================
 
   document
@@ -2373,7 +2373,7 @@ function openBulkBooking() {
 
 
   // ===============================
-  // STEP 2 → STEP 3
+  // STEP 2 â†’ STEP 3
   // ===============================
 
   document
@@ -2423,31 +2423,31 @@ function openBulkBooking() {
     const customer =
       document.querySelector<HTMLInputElement>(
         '#bulk-customer-name'
-      )?.value.trim() || '—'
+      )?.value.trim() || 'â€”'
 
 
     const date =
       document.querySelector<HTMLInputElement>(
         '#bulk-date'
-      )?.value || '—'
+      )?.value || 'â€”'
 
 
     const time =
       document.querySelector<HTMLInputElement>(
         '#bulk-time'
-      )?.value || '—'
+      )?.value || 'â€”'
 
 
     const duration =
       document.querySelector<HTMLSelectElement>(
         '#bulk-duration'
-      )?.value || '—'
+      )?.value || 'â€”'
 
 
     const location =
       document.querySelector<HTMLTextAreaElement>(
         '#bulk-location'
-      )?.value.trim() || '—'
+      )?.value.trim() || 'â€”'
 
 
     const requirements =
@@ -2665,7 +2665,7 @@ function openBulkBooking() {
           <div class="bulk-success-page">
 
             <div class="bulk-success-icon">
-              ✓
+              âœ“
             </div>
 
 
@@ -3245,7 +3245,7 @@ function openCustomerHome() {
               </strong>
 
               <p>
-                Current location • Ready for matching
+                Current location â€¢ Ready for matching
               </p>
 
             </div>
@@ -3296,6 +3296,60 @@ function openCustomerHome() {
           '#confirm-emergency'
         )
 
+
+let userLatitude: number | null = null
+let userLongitude: number | null = null
+
+if (navigator.geolocation) {
+
+  navigator.geolocation.getCurrentPosition(
+    (position) => {
+
+      userLatitude =
+        position.coords.latitude
+
+      userLongitude =
+        position.coords.longitude
+
+      console.log(
+        'SOS Location:',
+        userLatitude,
+        userLongitude
+      )
+
+      const locationText =
+        popup.querySelector(
+          '.emergency-location p'
+        )
+
+      if (locationText) {
+        locationText.textContent =
+          'Current location • GPS location ready'
+      }
+
+    },
+
+    (error) => {
+
+      console.error(
+        'Location error:',
+        error
+      )
+
+      const locationText =
+        popup.querySelector(
+          '.emergency-location p'
+        )
+
+      if (locationText) {
+        locationText.textContent =
+          'Unable to access current location'
+      }
+
+    }
+  )
+
+}
 
       options.forEach(
         (option) => {
@@ -3364,6 +3418,22 @@ function openCustomerHome() {
           ) {
 
             popup.remove()
+
+            if (
+  userLatitude !== null &&
+  userLongitude !== null
+) {
+
+  console.log(
+    'Emergency SOS sent with location:',
+    {
+      service: selectedService,
+      latitude: userLatitude,
+      longitude: userLongitude
+    }
+  )
+
+}
 
           }
 
@@ -3685,7 +3755,7 @@ if (window.location.pathname === '/admin') {
             href="/admin"
             class="worker-details-back"
           >
-            ← Back to Admin
+            â† Back to Admin
           </a>
 
         </div>
@@ -3728,7 +3798,7 @@ if (window.location.pathname === '/admin') {
               href="/admin"
               class="worker-details-back"
             >
-              ← Back to Workers
+              â† Back to Workers
             </a>
 
 
@@ -3758,7 +3828,7 @@ if (window.location.pathname === '/admin') {
                   </h1>
 
                   <p>
-                    ${worker.service} • ${worker.experience} experience
+                    ${worker.service} â€¢ ${worker.experience} experience
                   </p>
 
                   <span
@@ -3929,7 +3999,7 @@ if (window.location.pathname === '/admin') {
               href="/admin"
               class="worker-details-back"
             >
-              ← Back to Admin
+              â† Back to Admin
             </a>
 
           </div>

@@ -7734,3 +7734,404 @@ select {
   }
 
 }
+
+/* =========================================
+   EMERGENCY SOS POPUP
+========================================= */
+
+.emergency-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 18px;
+
+  background: rgba(24, 60, 43, 0.28);
+
+  backdrop-filter: blur(3px);
+}
+
+
+/* =========================================
+   POPUP
+========================================= */
+
+.emergency-popup {
+  width: min(100%, 480px);
+  max-height: 88vh;
+
+  overflow-y: auto;
+
+  padding: 20px 18px 18px;
+
+  background: #fffdf7;
+
+  border: 1px solid #d8e1d6;
+
+  border-radius: 25px;
+
+  box-shadow:
+    0 15px 40px rgba(24, 60, 43, 0.18);
+
+  animation: emergencyPopupIn .22s ease;
+}
+
+
+@keyframes emergencyPopupIn {
+
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.emergency-popup-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  margin-bottom: 18px;
+}
+
+
+.emergency-label {
+  display: block;
+
+  margin-bottom: 5px;
+
+  color: #c75b43;
+
+  font-size: 8px;
+  font-weight: 800;
+
+  letter-spacing: .8px;
+}
+
+
+.emergency-popup-header h2 {
+  margin: 0;
+
+  color: #183c2b;
+
+  font-size: 21px;
+  font-weight: 800;
+}
+
+
+.emergency-popup-header p {
+  margin: 5px 0 0;
+
+  color: #718177;
+
+  font-size: 10px;
+
+  line-height: 1.4;
+}
+
+
+/* =========================================
+   CLOSE BUTTON
+========================================= */
+
+.emergency-close {
+  width: 36px;
+  height: 36px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+
+  border-radius: 50%;
+
+  background: #edf3ed;
+
+  color: #176b45;
+
+  font-size: 20px;
+
+  cursor: pointer;
+
+  transition: .15s ease;
+}
+
+
+.emergency-close:hover {
+  background: #e2eee3;
+
+  transform: scale(1.04);
+}
+
+
+/* =========================================
+   EMERGENCY OPTIONS
+========================================= */
+
+.emergency-options {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+
+  margin-bottom: 15px;
+}
+
+
+.emergency-option {
+  width: 100%;
+
+  min-height: 57px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+
+  padding: 10px 12px;
+
+  border: 1px solid #d8e1d6;
+
+  border-radius: 15px;
+
+  background: #fffdf7;
+
+  color: #183c2b;
+
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    background .15s ease,
+    border-color .15s ease,
+    transform .15s ease;
+}
+
+
+.emergency-option:hover {
+  background: #f0f6ef;
+
+  border-color: #9dbdaa;
+
+  transform: translateY(-1px);
+}
+
+
+.emergency-option.selected {
+  background: #fff1ec;
+
+  border: 2px solid #c75b43;
+
+  padding: 9px 11px;
+}
+
+
+.emergency-option strong {
+  display: block;
+
+  margin-bottom: 3px;
+
+  color: #183c2b;
+
+  font-size: 11px;
+
+  font-weight: 800;
+}
+
+
+.emergency-option span {
+  display: block;
+
+  color: #718177;
+
+  font-size: 8px;
+
+  line-height: 1.4;
+}
+
+
+/* =========================================
+   LOCATION
+========================================= */
+
+.emergency-location {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  margin-bottom: 13px;
+
+  padding: 12px;
+
+  background: #eaf3ea;
+
+  border: 1px solid #d5e4d7;
+
+  border-radius: 15px;
+}
+
+
+.emergency-location strong {
+  display: block;
+
+  margin-bottom: 4px;
+
+  color: #183c2b;
+
+  font-size: 10px;
+  font-weight: 800;
+}
+
+
+.emergency-location p {
+  margin: 0;
+
+  color: #65756c;
+
+  font-size: 8px;
+}
+
+
+.location-ready {
+  flex-shrink: 0;
+
+  padding: 5px 8px;
+
+  border-radius: 15px;
+
+  background: #e7f5e9;
+
+  color: #176b45;
+
+  font-size: 7px;
+
+  font-weight: 800;
+}
+
+
+/* =========================================
+   CONFIRM BUTTON
+========================================= */
+
+.confirm-emergency {
+  width: 100%;
+
+  min-height: 46px;
+
+  border: none;
+
+  border-radius: 13px;
+
+  background: #c75b43;
+
+  color: white;
+
+  font-size: 11px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 7px 16px rgba(199, 91, 67, 0.16);
+
+  transition:
+    background .15s ease,
+    transform .15s ease;
+}
+
+
+.confirm-emergency:hover:not(:disabled) {
+  background: #b94f38;
+
+  transform: translateY(-1px);
+}
+
+
+.confirm-emergency:active:not(:disabled) {
+  transform: scale(.985);
+}
+
+
+.confirm-emergency:disabled {
+  background: #d7d4cc;
+
+  color: #8b918c;
+
+  cursor: not-allowed;
+
+  box-shadow: none;
+}
+
+
+/* =========================================
+   NOTE
+========================================= */
+
+.emergency-note {
+  margin: 10px 0 0;
+
+  text-align: center;
+
+  color: #9aa39d;
+
+  font-size: 8px;
+
+  line-height: 1.4;
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 420px) {
+
+  .emergency-overlay {
+    padding: 12px;
+  }
+
+  .emergency-popup {
+    max-height: 90vh;
+
+    padding: 17px 14px 15px;
+
+    border-radius: 22px;
+  }
+
+  .emergency-popup-header h2 {
+    font-size: 19px;
+  }
+
+  .emergency-option {
+    min-height: 54px;
+
+    padding: 9px 11px;
+  }
+
+  .emergency-location {
+    padding: 10px;
+  }
+
+}
