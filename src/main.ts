@@ -1912,7 +1912,7 @@ function openBookingDetails(
     () => {
 
       app.innerHTML =
-        BookingTracking()
+        BookingTracking(worker)
 
 
       const completeButton =
@@ -2038,47 +2038,243 @@ function openAvailableWorkers(
   )
 
 
-  const workers =
-    workerData[service] || []
+  // GET REAL WORKERS FROM DATABASE
 
+  fetch(
+    `http://localhost:5000/api/workers?service=${encodeURIComponent(service)}`
+  )
+    .then(
+      async (response) => {
 
-  const workerButtons =
-    document.querySelectorAll<HTMLButtonElement>(
-      '.select-worker'
+        if (!response.ok) {
+          throw new Error('Failed to fetch workers')
+        }
+
+        return response.json()
+
+      }
     )
+    .then(
+      (workers) => {
 
+        console.log(
+          'Workers from database:',
+          workers
+        )
 
-  workerButtons.forEach(
-    (button, index) => {
-
-      button.addEventListener(
-        'click',
-        () => {
-
-          const selectedWorker =
-            workers[index]
-
-
-          if (!selectedWorker) {
-
-            return
-
-          }
-
-
-          openBookingDetails(
-            selectedWorker,
-            service
+        const workerCards =
+          document.querySelectorAll(
+            '.worker-card'
           )
 
+        const laterCards =
+          document.querySelectorAll(
+            '.later-card'
+          )
+
+
+        // Remove MOCK workers
+
+        workerCards.forEach(
+          (card) => card.remove()
+        )
+
+        laterCards.forEach(
+          (card) => card.remove()
+        )
+
+
+        const workerSection =
+          document.querySelector(
+            '.worker-section'
+          )
+
+
+        if (!workerSection) {
+          return
         }
-      )
 
-    }
-  )
 
+        // NO WORKERS
+        // NO WORKERS
+if (workers.length === 0) {
+
+  workerSection.innerHTML = `
+
+    <div class="no-workers-card">
+
+      <div class="no-workers-icon">
+        👷
+      </div>
+
+      <h3>
+        No workers available yet
+      </h3>
+
+      <p>
+        We don't have any registered ${service}
+        workers in your area yet.
+      </p>
+
+      <div class="no-workers-info">
+        <span>🔔</span>
+        <span>
+          New workers will appear here as soon as they register.
+        </span>
+      </div>
+
+      <button
+        type="button"
+        class="no-workers-back"
+        id="no-workers-back"
+      >
+        ← Browse Other Services
+      </button>
+
+    </div>
+
+  `
+
+
+  document
+    .querySelector<HTMLButtonElement>(
+      '#no-workers-back'
+    )
+    ?.addEventListener(
+      'click',
+      () => {
+
+        openCustomerHome()
+
+      }
+    )
+
+  return
 }
 
+
+        // SHOW DATABASE WORKERS
+
+        workers.forEach(
+          (worker: any) => {
+
+            const card =
+              document.createElement('div')
+
+            card.className =
+              'worker-card'
+
+
+            card.innerHTML = `
+
+              <div class="worker-top">
+
+                <div class="worker-photo">
+                  👨‍🔧
+                </div>
+
+                <div class="worker-info">
+
+                  <div class="worker-name-row">
+
+                    <h3>
+                      ${worker.name}
+                    </h3>
+
+                    ${
+                      worker.verified
+                        ? '<span class="verified">✓</span>'
+                        : ''
+                    }
+
+                  </div>
+
+                  <p class="worker-skill">
+                    🛠️ ${worker.skill}
+                  </p>
+
+                  <div class="worker-rating">
+                    ⭐ New Worker
+
+                    <span>
+                      (No reviews yet)
+                    </span>
+                  </div>
+
+                </div>
+
+                <span class="available-dot">
+                  ● Available
+                </span>
+
+              </div>
+
+
+              <div class="worker-details">
+
+                <span>
+                  📍 ${worker.city}
+                </span>
+
+                <span>
+                  ${worker.experience} experience
+                </span>
+
+              </div>
+
+
+              <button
+                class="select-worker"
+                type="button"
+              >
+                Select Worker →
+              </button>
+
+            `
+
+
+            workerSection.appendChild(
+              card
+            )
+
+
+            card
+              .querySelector<HTMLButtonElement>(
+                '.select-worker'
+              )
+              ?.addEventListener(
+                'click',
+                () => {
+
+                  openBookingDetails(
+                    worker,
+                    service
+                  )
+
+                }
+              )
+
+          }
+        )
+
+      }
+    )
+    .catch(
+      (error) => {
+
+        console.error(
+          'Error loading workers:',
+          error
+        )
+
+        alert(
+          'Unable to load workers. Please make sure the backend is running.'
+        )
+
+      }
+    )
+
+}
 
 // ===============================
 // CUSTOMER PROFILE

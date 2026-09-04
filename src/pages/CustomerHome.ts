@@ -1,6 +1,6 @@
 import logo from '../assets/image.png'
 
-export function CustomerHome(): string {
+export function CustomerHome(worker: any): string {
   return `
     <div class="customer-home">
 
