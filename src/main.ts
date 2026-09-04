@@ -1005,9 +1005,7 @@ function openWorkerAuth() {
 
     }
   )
-
-
-  // ===============================
+// ===============================
 // FINAL SUBMIT
 // ===============================
 
@@ -1018,7 +1016,7 @@ const completeRegistrationButton =
 
 completeRegistrationButton?.addEventListener(
   'click',
-  (event) => {
+  async (event) => {
 
     event.preventDefault()
 
@@ -1037,6 +1035,7 @@ completeRegistrationButton?.addEventListener(
 
     }
 
+
     const accountName =
       document.querySelector<HTMLInputElement>(
         '#worker-account-name'
@@ -1052,6 +1051,7 @@ completeRegistrationButton?.addEventListener(
         '#worker-ifsc'
       )?.value.trim()
 
+
     if (
       !accountName ||
       !accountNumber ||
@@ -1066,11 +1066,121 @@ completeRegistrationButton?.addEventListener(
 
     }
 
-    alert(
-      'Worker registration completed successfully!'
-    )
 
-    openWorkerHome()
+    // GET WORKER DETAILS
+
+    const name =
+      document.querySelector<HTMLInputElement>(
+        '#worker-name'
+      )?.value.trim()
+
+    const phone =
+      document.querySelector<HTMLInputElement>(
+        '#worker-phone'
+      )?.value.trim()
+
+    const age =
+      document.querySelector<HTMLInputElement>(
+        '#worker-age'
+      )?.value
+
+    const gender =
+      document.querySelector<HTMLSelectElement>(
+        '#worker-gender'
+      )?.value
+
+    const skill =
+      document.querySelector<HTMLSelectElement>(
+        '#worker-skill'
+      )?.value
+
+    const experience =
+      document.querySelector<HTMLSelectElement>(
+        '#worker-experience'
+      )?.value
+
+    const address =
+      document.querySelector<HTMLTextAreaElement>(
+        '#worker-address'
+      )?.value.trim()
+
+    const city =
+      document.querySelector<HTMLInputElement>(
+        '#worker-city'
+      )?.value.trim()
+
+    const pincode =
+      document.querySelector<HTMLInputElement>(
+        '#worker-pincode'
+      )?.value.trim()
+
+    const language =
+      document.querySelector<HTMLSelectElement>(
+        '#worker-language'
+      )?.value
+
+
+    try {
+
+      const response =
+        await fetch(
+          'http://localhost:5000/api/workers/register',
+          {
+            method: 'POST',
+
+            headers: {
+              'Content-Type': 'application/json'
+            },
+
+            body: JSON.stringify({
+              name,
+              phone,
+              age,
+              gender,
+              skill,
+              experience,
+              address,
+              city,
+              pincode,
+              language
+            })
+          }
+        )
+
+
+      const data =
+        await response.json()
+
+
+      if (!response.ok) {
+
+        alert(
+          data.message ||
+          'Worker registration failed.'
+        )
+
+        return
+
+      }
+
+
+      alert(
+        'Worker registration completed successfully!'
+      )
+
+
+      openWorkerHome()
+
+
+    } catch (error) {
+
+      console.error(error)
+
+      alert(
+        'Cannot connect to the server. Please make sure the backend is running.'
+      )
+
+    }
 
   }
 )
