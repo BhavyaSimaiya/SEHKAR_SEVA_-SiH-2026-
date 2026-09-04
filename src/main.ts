@@ -4,6 +4,7 @@ import { Welcome } from './pages/welcome'
 import { CustomerAuth } from './pages/CustomerAuth'
 import { CustomerDetails } from './pages/CustomerDetails'
 import { CustomerHome, setupCustomerChatbot } from './pages/CustomerHome'
+import { BulkBooking } from './pages/BulkBooking'
 import { AvailableWorkers } from './pages/AvailableWorker'
 import { BookingDetails } from './pages/BookingDetails'
 import { BookingTracking } from './pages/BookingTracking'
@@ -15,6 +16,10 @@ import { WorkerHome, setupWorkerChatbot } from './pages/WorkerHome'
 import { Payment } from './pages/Payement'
 import { Rating } from './pages/Rating'
 
+import {
+  AdminDashboard,
+  setupAdminDashboard
+} from './pages/AdminDashboard'
 
 const app =
   document.querySelector<HTMLDivElement>('#app')!
@@ -1968,7 +1973,679 @@ function openAvailableWorkers(
   )
 
 }
+// ===============================
+// BULK BOOKING
+// ===============================
 
+function openBulkBooking() {
+
+  app.innerHTML =
+    BulkBooking()
+
+
+  const quantities: Record<string, number> = {
+
+    Electrician: 0,
+    Plumber: 0,
+    Carpenter: 0,
+    Labour: 0,
+    Cleaner: 0,
+    Painter: 0
+
+  }
+
+
+  const steps =
+    document.querySelectorAll<HTMLElement>(
+      '.bulk-step'
+    )
+
+
+  const progressSteps =
+    document.querySelectorAll<HTMLElement>(
+      '.bulk-progress-step'
+    )
+
+
+  // ===============================
+  // STEP CONTROL
+  // ===============================
+
+  function showStep(index: number) {
+
+    steps.forEach(
+      (step, stepIndex) => {
+
+        step.classList.toggle(
+          'active',
+          stepIndex === index
+        )
+
+      }
+    )
+
+
+    progressSteps.forEach(
+      (step, stepIndex) => {
+
+        step.classList.toggle(
+          'active',
+          stepIndex <= index
+        )
+
+      }
+    )
+
+
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    })
+
+  }
+
+
+  // ===============================
+  // BACK TO HOME
+  // ===============================
+
+  document
+    .querySelector<HTMLButtonElement>(
+      '#bulk-booking-back'
+    )
+    ?.addEventListener(
+      'click',
+      () => {
+
+        openCustomerHome()
+
+      }
+    )
+
+
+  // ===============================
+  // STEP 1 → STEP 2
+  // ===============================
+
+  document
+    .querySelector<HTMLButtonElement>(
+      '#bulk-next-1'
+    )
+    ?.addEventListener(
+      'click',
+      () => {
+
+        const customer =
+          document.querySelector<HTMLInputElement>(
+            '#bulk-customer-name'
+          )?.value.trim() || ''
+
+
+        const date =
+          document.querySelector<HTMLInputElement>(
+            '#bulk-date'
+          )?.value || ''
+
+
+        const time =
+          document.querySelector<HTMLInputElement>(
+            '#bulk-time'
+          )?.value || ''
+
+
+        const duration =
+          document.querySelector<HTMLSelectElement>(
+            '#bulk-duration'
+          )?.value || ''
+
+
+        const location =
+          document.querySelector<HTMLTextAreaElement>(
+            '#bulk-location'
+          )?.value.trim() || ''
+
+
+        if (
+          !customer ||
+          !date ||
+          !time ||
+          !duration ||
+          !location
+        ) {
+
+          alert(
+            'Please complete all required booking details.'
+          )
+
+          return
+
+        }
+
+
+        showStep(1)
+
+      }
+    )
+
+
+  // ===============================
+  // PLUS / MINUS BUTTONS
+  // ===============================
+
+  document
+    .querySelectorAll<HTMLButtonElement>(
+      '.bulk-qty-btn'
+    )
+    .forEach(
+      (button) => {
+
+        button.addEventListener(
+          'click',
+          () => {
+
+            const service =
+              button.dataset.service || ''
+
+
+            const action =
+              button.dataset.action || ''
+
+
+            if (
+              !service ||
+              !(service in quantities)
+            ) {
+
+              return
+
+            }
+
+
+            if (
+              action === 'plus'
+            ) {
+
+              quantities[service] += 1
+
+            }
+
+
+            if (
+              action === 'minus'
+            ) {
+
+              quantities[service] =
+                Math.max(
+                  0,
+                  quantities[service] - 1
+                )
+
+            }
+
+
+            const quantityElement =
+              document.querySelector<HTMLSpanElement>(
+                `#qty-${service}`
+              )
+
+
+            if (quantityElement) {
+
+              quantityElement.textContent =
+                String(
+                  quantities[service]
+                )
+
+            }
+
+
+            updateBulkTotals()
+
+          }
+        )
+
+      }
+    )
+
+
+  // ===============================
+  // UPDATE TOTALS
+  // ===============================
+
+  function updateBulkTotals() {
+
+    const totalWorkers =
+      Object.values(quantities)
+        .reduce(
+          (total, quantity) =>
+            total + quantity,
+          0
+        )
+
+
+    const totalServices =
+      Object.values(quantities)
+        .filter(
+          quantity =>
+            quantity > 0
+        )
+        .length
+
+
+    const workersElement =
+      document.querySelector<HTMLSpanElement>(
+        '#bulk-total-workers'
+      )
+
+
+    const servicesElement =
+      document.querySelector<HTMLSpanElement>(
+        '#bulk-total-services'
+      )
+
+
+    if (workersElement) {
+
+      workersElement.textContent =
+        String(totalWorkers)
+
+    }
+
+
+    if (servicesElement) {
+
+      servicesElement.textContent =
+        String(totalServices)
+
+    }
+
+  }
+
+
+  // ===============================
+  // STEP 2 → STEP 3
+  // ===============================
+
+  document
+    .querySelector<HTMLButtonElement>(
+      '#bulk-next-2'
+    )
+    ?.addEventListener(
+      'click',
+      () => {
+
+        const totalWorkers =
+          Object.values(quantities)
+            .reduce(
+              (total, quantity) =>
+                total + quantity,
+              0
+            )
+
+
+        if (
+          totalWorkers === 0
+        ) {
+
+          alert(
+            'Please select at least one worker.'
+          )
+
+          return
+
+        }
+
+
+        populateBulkReview()
+
+        showStep(2)
+
+      }
+    )
+
+
+  // ===============================
+  // POPULATE REVIEW
+  // ===============================
+
+  function populateBulkReview() {
+
+    const customer =
+      document.querySelector<HTMLInputElement>(
+        '#bulk-customer-name'
+      )?.value.trim() || '—'
+
+
+    const date =
+      document.querySelector<HTMLInputElement>(
+        '#bulk-date'
+      )?.value || '—'
+
+
+    const time =
+      document.querySelector<HTMLInputElement>(
+        '#bulk-time'
+      )?.value || '—'
+
+
+    const duration =
+      document.querySelector<HTMLSelectElement>(
+        '#bulk-duration'
+      )?.value || '—'
+
+
+    const location =
+      document.querySelector<HTMLTextAreaElement>(
+        '#bulk-location'
+      )?.value.trim() || '—'
+
+
+    const requirements =
+      document.querySelector<HTMLTextAreaElement>(
+        '#bulk-requirements'
+      )?.value.trim() || 'None'
+
+
+    const customerElement =
+      document.querySelector(
+        '#review-customer'
+      )
+
+
+    const dateElement =
+      document.querySelector(
+        '#review-date'
+      )
+
+
+    const timeElement =
+      document.querySelector(
+        '#review-time'
+      )
+
+
+    const durationElement =
+      document.querySelector(
+        '#review-duration'
+      )
+
+
+    const locationElement =
+      document.querySelector(
+        '#review-location'
+      )
+
+
+    const requirementsElement =
+      document.querySelector(
+        '#review-requirements'
+      )
+
+
+    if (customerElement) {
+      customerElement.textContent =
+        customer
+    }
+
+
+    if (dateElement) {
+      dateElement.textContent =
+        date
+    }
+
+
+    if (timeElement) {
+      timeElement.textContent =
+        time
+    }
+
+
+    if (durationElement) {
+      durationElement.textContent =
+        duration
+    }
+
+
+    if (locationElement) {
+      locationElement.textContent =
+        location
+    }
+
+
+    if (requirementsElement) {
+      requirementsElement.textContent =
+        requirements
+    }
+
+
+    const reviewServices =
+      document.querySelector<HTMLDivElement>(
+        '#review-services'
+      )
+
+
+    if (!reviewServices) {
+      return
+    }
+
+
+    reviewServices.innerHTML = ''
+
+
+    Object.entries(quantities)
+      .filter(
+        ([, quantity]) =>
+          quantity > 0
+      )
+      .forEach(
+        ([service, quantity]) => {
+
+          const row =
+            document.createElement('div')
+
+
+          row.className =
+            'bulk-review-service'
+
+
+          row.innerHTML = `
+
+            <span>
+              ${service}
+            </span>
+
+            <strong>
+              ${quantity}
+              worker${quantity > 1 ? 's' : ''}
+            </strong>
+
+          `
+
+
+          reviewServices.appendChild(
+            row
+          )
+
+        }
+      )
+
+  }
+
+
+  // ===============================
+  // STEP 2 BACK
+  // ===============================
+
+  document
+    .querySelector<HTMLButtonElement>(
+      '#bulk-back-2'
+    )
+    ?.addEventListener(
+      'click',
+      () => {
+
+        showStep(0)
+
+      }
+    )
+
+
+  // ===============================
+  // STEP 3 BACK
+  // ===============================
+
+  document
+    .querySelector<HTMLButtonElement>(
+      '#bulk-back-3'
+    )
+    ?.addEventListener(
+      'click',
+      () => {
+
+        showStep(1)
+
+      }
+    )
+
+
+  // ===============================
+  // CONFIRM BOOKING
+  // ===============================
+
+  document
+    .querySelector<HTMLButtonElement>(
+      '#bulk-confirm'
+    )
+    ?.addEventListener(
+      'click',
+      () => {
+
+        const totalWorkers =
+          Object.values(quantities)
+            .reduce(
+              (total, quantity) =>
+                total + quantity,
+              0
+            )
+
+
+        if (
+          totalWorkers === 0
+        ) {
+
+          alert(
+            'Please select at least one worker.'
+          )
+
+          return
+
+        }
+
+
+        const bookingId =
+          'BK' +
+          Math.floor(
+            10000 +
+            Math.random() * 90000
+          )
+
+
+        app.innerHTML = `
+
+          <div class="bulk-success-page">
+
+            <div class="bulk-success-icon">
+              ✓
+            </div>
+
+
+            <span class="bulk-eyebrow">
+              BOOKING CONFIRMED
+            </span>
+
+
+            <h1>
+              Bulk Booking Created
+            </h1>
+
+
+            <p>
+              Your request has been submitted successfully.
+            </p>
+
+
+            <div class="bulk-success-card">
+
+              <div>
+                <span>Booking ID</span>
+                <strong>
+                  #${bookingId}
+                </strong>
+              </div>
+
+
+              <div>
+                <span>Workers Requested</span>
+                <strong>
+                  ${totalWorkers}
+                </strong>
+              </div>
+
+
+              <div>
+                <span>Status</span>
+                <strong>
+                  Matching Workers
+                </strong>
+              </div>
+
+            </div>
+
+
+            <p class="bulk-success-message">
+
+              Available cooperative workers can now
+              be matched according to their skills,
+              location and availability.
+
+            </p>
+
+
+            <button
+              id="bulk-success-home"
+              class="bulk-primary-btn"
+              type="button"
+            >
+              Back to Home
+            </button>
+
+          </div>
+
+        `
+
+
+        document
+          .querySelector<HTMLButtonElement>(
+            '#bulk-success-home'
+          )
+          ?.addEventListener(
+            'click',
+            () => {
+
+              openCustomerHome()
+
+            }
+          )
+
+      }
+    )
+
+
+  // Make sure first step is visible
+
+  showStep(0)
+
+}
 
 // ===============================
 // CUSTOMER PROFILE
@@ -2281,6 +2958,24 @@ function openCustomerHome() {
     }
   )
 
+  // ===============================
+  // BULK BOOKING
+  // ===============================
+
+  const bulkBookingButton =
+    document.querySelector<HTMLButtonElement>(
+      '#bulk-booking-btn'
+    )
+
+
+  bulkBookingButton?.addEventListener(
+    'click',
+    () => {
+
+      openBulkBooking()
+
+    }
+  )
 
   // ===============================
   // EMERGENCY SOS
@@ -2838,5 +3533,307 @@ function openCustomerAuth() {
 // ===============================
 // START APP
 // ===============================
+// ===============================
+// START APP
+// ===============================
 
-openWelcome()
+
+//admin dashboard
+if (window.location.pathname === '/admin') {
+
+  app.innerHTML =
+    AdminDashboard()
+
+  setupAdminDashboard()
+
+} else if (
+  window.location.pathname === '/admin/worker'
+) {
+
+  const params =
+    new URLSearchParams(
+      window.location.search
+    )
+
+  const encodedData =
+    params.get('data')
+
+
+  if (!encodedData) {
+
+    app.innerHTML = `
+
+      <div class="worker-details-page">
+
+        <div class="worker-details-container">
+
+          <h1>
+            Worker details not found
+          </h1>
+
+          <a
+            href="/admin"
+            class="worker-details-back"
+          >
+            ← Back to Admin
+          </a>
+
+        </div>
+
+      </div>
+
+    `
+
+  } else {
+
+    try {
+
+      const worker =
+        JSON.parse(
+          decodeURIComponent(encodedData)
+        )
+
+
+      const welfareClass =
+        worker.welfare === "Active"
+          ? "red"
+          : "green"
+
+
+      const insuranceClass =
+        worker.insurance === "Covered"
+          ? "green"
+          : worker.insurance === "Not Covered"
+            ? "red"
+            : "orange"
+
+
+      app.innerHTML = `
+
+        <div class="worker-details-page">
+
+          <div class="worker-details-container">
+
+            <a
+              href="/admin"
+              class="worker-details-back"
+            >
+              ← Back to Workers
+            </a>
+
+
+            <div class="worker-profile-card">
+
+
+              <!-- WORKER PHOTO
+                   ONLY SHOWN ON DETAILS PAGE -->
+
+              <div class="worker-profile-header">
+
+                <img
+                  src="${worker.photo}"
+                  alt="${worker.name}"
+                  class="worker-profile-photo"
+                />
+
+
+                <div class="worker-profile-main">
+
+                  <p class="admin-eyebrow">
+                    WORKER PROFILE
+                  </p>
+
+                  <h1>
+                    ${worker.name}
+                  </h1>
+
+                  <p>
+                    ${worker.service} • ${worker.experience} experience
+                  </p>
+
+                  <span
+                    class="worker-status-text ${worker.status.toLowerCase()}"
+                  >
+                    ${worker.status}
+                  </span>
+
+                </div>
+
+              </div>
+
+
+              <!-- BASIC DETAILS -->
+
+              <div class="worker-detail-grid">
+
+
+                <div class="worker-detail-card">
+
+                  <span>
+                    Service
+                  </span>
+
+                  <strong>
+                    ${worker.service}
+                  </strong>
+
+                </div>
+
+
+                <div class="worker-detail-card">
+
+                  <span>
+                    Experience
+                  </span>
+
+                  <strong>
+                    ${worker.experience}
+                  </strong>
+
+                </div>
+
+
+                <div class="worker-detail-card">
+
+                  <span>
+                    Location
+                  </span>
+
+                  <strong>
+                    ${worker.location}
+                  </strong>
+
+                </div>
+
+
+                <div class="worker-detail-card">
+
+                  <span>
+                    Verification
+                  </span>
+
+                  <strong
+                    class="worker-status-text ${worker.status.toLowerCase()}"
+                  >
+                    ${worker.status}
+                  </strong>
+
+                </div>
+
+
+                <div class="worker-detail-card">
+
+                  <span>
+                    Phone
+                  </span>
+
+                  <strong>
+                    ${worker.phone}
+                  </strong>
+
+                </div>
+
+
+                <div class="worker-detail-card">
+
+                  <span>
+                    Email
+                  </span>
+
+                  <strong>
+                    ${worker.email}
+                  </strong>
+
+                </div>
+
+              </div>
+
+
+              <!-- WELFARE + INSURANCE -->
+
+              <div class="worker-support-section">
+
+
+                <div class="worker-support-card">
+
+                  <h3>
+                    Welfare
+                  </h3>
+
+                  <p>
+                    Worker welfare enrollment and benefits
+                  </p>
+
+                  <span
+                    class="worker-support-value ${welfareClass}"
+                  >
+                    ${worker.welfare}
+                  </span>
+
+                </div>
+
+
+                <div class="worker-support-card">
+
+                  <h3>
+                    Insurance
+                  </h3>
+
+                  <p>
+                    Worker insurance coverage status
+                  </p>
+
+                  <span
+                    class="worker-support-value ${insuranceClass}"
+                  >
+                    ${worker.insurance}
+                  </span>
+
+                </div>
+
+
+              </div>
+
+
+            </div>
+
+          </div>
+
+        </div>
+
+      `
+
+    } catch {
+
+      app.innerHTML = `
+
+        <div class="worker-details-page">
+
+          <div class="worker-details-container">
+
+            <h1>
+              Unable to load worker details
+            </h1>
+
+            <a
+              href="/admin"
+              class="worker-details-back"
+            >
+              ← Back to Admin
+            </a>
+
+          </div>
+
+        </div>
+
+      `
+
+    }
+
+  }
+
+} else {
+
+  openWelcome()
+
+}

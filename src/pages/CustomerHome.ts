@@ -122,6 +122,39 @@ export function CustomerHome(): string {
 
       </section>
 
+      
+<!-- BULK BOOKING -->
+
+<section class="bulk-booking-banner">
+
+  <div class="bulk-booking-banner-icon">
+    👥
+  </div>
+
+  <div class="bulk-booking-banner-content">
+
+    <span>
+      FOR INSTITUTIONS & GROUPS
+    </span>
+
+    <h3>
+      Need multiple workers?
+    </h3>
+
+    <p>
+      Book electricians, plumbers, cleaners and more in one request.
+    </p>
+
+  </div>
+
+  <button
+    id="bulk-booking-btn"
+    type="button"
+  >
+    Book in Bulk →
+  </button>
+
+</section>
 
       <!-- HOW IT WORKS -->
       <section class="how-section">
