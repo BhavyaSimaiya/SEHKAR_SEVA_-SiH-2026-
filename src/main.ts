@@ -2061,6 +2061,15 @@ function openAvailableWorkers(
           'Workers from database:',
           workers
         )
+        const workerCount =
+  document.querySelector<HTMLSpanElement>(
+    '.worker-count'
+  )
+
+if (workerCount) {
+  workerCount.textContent =
+    `${workers.length} found`
+}
 
         const workerCards =
           document.querySelectorAll(
@@ -2088,6 +2097,12 @@ function openAvailableWorkers(
           document.querySelector(
             '.worker-section'
           )
+          const loadingBox =
+  document.querySelector(
+    '.workers-loading'
+  )
+
+loadingBox?.remove()
 
 
         if (!workerSection) {
@@ -2586,332 +2601,7 @@ function openCustomerHome() {
 
     }
   )
-
-
-  // ===============================
-  // EMERGENCY SOS
-  // ===============================
-
-  const sosButton =
-    document.querySelector<HTMLButtonElement>(
-      '#sos-btn'
-    )
-
-
-  sosButton?.addEventListener(
-    'click',
-    () => {
-
-      if (
-        document.querySelector(
-          '#emergency-overlay'
-        )
-      ) {
-
-        return
-
-      }
-
-
-      const popup =
-        document.createElement('div')
-
-
-      popup.id =
-        'emergency-overlay'
-
-      popup.className =
-        'emergency-overlay'
-
-
-      popup.innerHTML = `
-
-        <div class="emergency-popup">
-
-          <div class="emergency-popup-header">
-
-            <div>
-
-              <span class="emergency-label">
-                EMERGENCY SERVICE
-              </span>
-
-              <h2>
-                Need urgent help?
-              </h2>
-
-              <p>
-                Get a nearby verified worker quickly.
-              </p>
-
-            </div>
-
-
-            <button
-              id="close-emergency"
-              class="emergency-close"
-              type="button"
-            >
-              ×
-            </button>
-
-          </div>
-
-
-          <div class="emergency-options">
-
-            <button
-              class="emergency-option"
-              data-service="Electrician"
-              type="button"
-            >
-              <strong>
-                Electrical Emergency
-              </strong>
-
-              <span>
-                Power, wiring or electrical issue
-              </span>
-            </button>
-
-
-            <button
-              class="emergency-option"
-              data-service="Plumber"
-              type="button"
-            >
-              <strong>
-                Plumbing Emergency
-              </strong>
-
-              <span>
-                Water leakage or pipe issue
-              </span>
-            </button>
-
-
-            <button
-              class="emergency-option"
-              data-service="Carpenter"
-              type="button"
-            >
-              <strong>
-                Carpentry Emergency
-              </strong>
-
-              <span>
-                Door, lock or furniture issue
-              </span>
-            </button>
-
-
-            <button
-              class="emergency-option"
-              data-service="Cleaner"
-              type="button"
-            >
-              <strong>
-                Urgent Cleaning
-              </strong>
-
-              <span>
-                Immediate household cleaning help
-              </span>
-            </button>
-
-
-            <button
-              class="emergency-option"
-              data-service="Other Emergency"
-              type="button"
-            >
-              <strong>
-                Other Emergency
-              </strong>
-
-              <span>
-                Other urgent household problem
-              </span>
-            </button>
-
-          </div>
-
-
-          <div class="emergency-location">
-
-            <div>
-
-              <strong>
-                Service Location
-              </strong>
-
-              <p>
-                Current location • Ready for matching
-              </p>
-
-            </div>
-
-            <span class="location-ready">
-              READY
-            </span>
-
-          </div>
-
-
-          <button
-            id="confirm-emergency"
-            class="confirm-emergency"
-            type="button"
-            disabled
-          >
-            Select emergency type
-          </button>
-
-
-          <p class="emergency-note">
-            Only verified nearby workers will be matched.
-          </p>
-
-        </div>
-
-      `
-
-
-      document.body.appendChild(
-        popup
-      )
-
-
-      let selectedService =
-        ''
-
-
-      const options =
-        popup.querySelectorAll<HTMLButtonElement>(
-          '.emergency-option'
-        )
-
-
-      const confirmButton =
-        popup.querySelector<HTMLButtonElement>(
-          '#confirm-emergency'
-        )
-
-
-      options.forEach(
-        (option) => {
-
-          option.addEventListener(
-            'click',
-            () => {
-
-              options.forEach(
-                (item) => {
-
-                  item.classList.remove(
-                    'selected'
-                  )
-
-                }
-              )
-
-
-              option.classList.add(
-                'selected'
-              )
-
-
-              selectedService =
-                option.dataset.service || ''
-
-
-              if (confirmButton) {
-
-                confirmButton.disabled =
-                  false
-
-                confirmButton.textContent =
-                  `Find Nearby ${selectedService}`
-
-              }
-
-            }
-          )
-
-        }
-      )
-
-
-      popup
-        .querySelector<HTMLButtonElement>(
-          '#close-emergency'
-        )
-        ?.addEventListener(
-          'click',
-          () => {
-
-            popup.remove()
-
-          }
-        )
-
-
-      popup.addEventListener(
-        'click',
-        (event) => {
-
-          if (
-            event.target === popup
-          ) {
-
-            popup.remove()
-
-          }
-
-        }
-      )
-
-
-      confirmButton?.addEventListener(
-        'click',
-        () => {
-
-          if (!selectedService) {
-            return
-          }
-
-
-          popup.remove()
-
-
-          alert(
-            `${selectedService} requested successfully!\n\n` +
-            'Finding the nearest verified worker...'
-          )
-
-
-          if (
-            workerData[selectedService]
-          ) {
-
-            openAvailableWorkers(
-              selectedService
-            )
-
-          } else {
-
-            openAvailableWorkers(
-              'Electrician'
-            )
-
-          }
-
-        }
-      )
-
-    }
-  )
-
+  
 }
 // ===============================
 // CUSTOMER AUTH

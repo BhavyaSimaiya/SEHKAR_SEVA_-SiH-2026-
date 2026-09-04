@@ -1,16 +1,15 @@
 export interface BookingWorker {
-  id: string
+  id: number
   name: string
-  service: string
-  rating: number
-  reviews: number
-  experience: number
-  distance: string
-  startingPrice: number
+  skill: string
+  experience: string
+  city: string
   verified: boolean
 }
 
-export function BookingDetails(worker: BookingWorker): string {
+export function BookingDetails(
+  worker: BookingWorker
+): string {
 
   return `
     <div class="booking-page">
@@ -21,6 +20,7 @@ export function BookingDetails(worker: BookingWorker): string {
         <button
           class="booking-back"
           id="booking-back"
+          type="button"
         >
           ←
         </button>
@@ -32,7 +32,7 @@ export function BookingDetails(worker: BookingWorker): string {
       </header>
 
 
-      <!-- WORKER -->
+      <!-- SELECTED WORKER -->
       <section class="selected-worker-card">
 
         <div class="selected-worker-photo">
@@ -43,7 +43,9 @@ export function BookingDetails(worker: BookingWorker): string {
 
           <div class="selected-worker-name">
 
-            <h3>${worker.name}</h3>
+            <h3>
+              ${worker.name}
+            </h3>
 
             ${
               worker.verified
@@ -54,18 +56,20 @@ export function BookingDetails(worker: BookingWorker): string {
           </div>
 
           <p class="selected-worker-service">
-            🔧 ${worker.service}
+            🛠️ ${worker.skill}
           </p>
 
           <div class="selected-worker-rating">
-            ⭐ ${worker.rating}
-            <span>(${worker.reviews} reviews)</span>
+            ⭐ New Worker
+            <span>
+              (No reviews yet)
+            </span>
           </div>
 
           <small>
-            ${worker.experience} years experience
+            ${worker.experience} experience
             •
-            ${worker.distance} away
+            📍 ${worker.city}
           </small>
 
         </div>
@@ -76,7 +80,9 @@ export function BookingDetails(worker: BookingWorker): string {
       <!-- BOOKING DETAILS -->
       <section class="booking-section">
 
-        <h3>Booking Details</h3>
+        <h3>
+          Booking Details
+        </h3>
 
 
         <div class="booking-field">
@@ -109,23 +115,23 @@ export function BookingDetails(worker: BookingWorker): string {
               Select time
             </option>
 
-            <option>
+            <option value="9-11">
               9:00 AM - 11:00 AM
             </option>
 
-            <option>
+            <option value="11-1">
               11:00 AM - 1:00 PM
             </option>
 
-            <option>
+            <option value="2-4">
               2:00 PM - 4:00 PM
             </option>
 
-            <option>
+            <option value="4-6">
               4:00 PM - 6:00 PM
             </option>
 
-            <option>
+            <option value="6-8">
               6:00 PM - 8:00 PM
             </option>
 
@@ -140,25 +146,27 @@ export function BookingDetails(worker: BookingWorker): string {
             🔧 Service / Issue
           </label>
 
-          <select id="service-issue">
+          <select
+            id="service-issue"
+          >
 
             <option value="">
               Select issue
             </option>
 
-            <option>
+            <option value="repair">
               Repair
             </option>
 
-            <option>
+            <option value="installation">
               Installation
             </option>
 
-            <option>
+            <option value="maintenance">
               Maintenance
             </option>
 
-            <option>
+            <option value="inspection">
               Inspection
             </option>
 
@@ -171,6 +179,7 @@ export function BookingDetails(worker: BookingWorker): string {
         </div>
 
 
+        <!-- OTHER ISSUE -->
         <div
           class="booking-field hidden-field"
           id="other-issue-field"
@@ -189,6 +198,7 @@ export function BookingDetails(worker: BookingWorker): string {
         </div>
 
 
+        <!-- PROBLEM PHOTO -->
         <div class="booking-field">
 
           <label for="problem-photo">
@@ -213,7 +223,10 @@ export function BookingDetails(worker: BookingWorker): string {
       <!-- PAYMENT -->
       <section class="booking-section">
 
-        <h3>Payment Method</h3>
+        <h3>
+          Payment Method
+        </h3>
+
 
         <label class="payment-option">
 
@@ -225,8 +238,15 @@ export function BookingDetails(worker: BookingWorker): string {
           />
 
           <div>
-            <strong>UPI</strong>
-            <small>Pay digitally</small>
+
+            <strong>
+              UPI
+            </strong>
+
+            <small>
+              Pay digitally
+            </small>
+
           </div>
 
         </label>
@@ -241,8 +261,15 @@ export function BookingDetails(worker: BookingWorker): string {
           />
 
           <div>
-            <strong>Net Banking</strong>
-            <small>Pay using your bank</small>
+
+            <strong>
+              Net Banking
+            </strong>
+
+            <small>
+              Pay using your bank
+            </small>
+
           </div>
 
         </label>
@@ -257,8 +284,15 @@ export function BookingDetails(worker: BookingWorker): string {
           />
 
           <div>
-            <strong>Pay After Service</strong>
-            <small>Pay when the job is completed</small>
+
+            <strong>
+              Pay After Service
+            </strong>
+
+            <small>
+              Pay when the job is completed
+            </small>
+
           </div>
 
         </label>
@@ -272,26 +306,27 @@ export function BookingDetails(worker: BookingWorker): string {
         <div class="price-row">
 
           <span>
-            Starting service charge
+            Service charge
           </span>
 
           <strong>
-            ₹${worker.startingPrice}
+            To be confirmed
           </strong>
 
         </div>
 
         <small>
-          Final amount may vary depending on the work required.
+          Final amount will depend on the work required.
         </small>
 
       </section>
 
 
-      <!-- CONFIRM -->
+      <!-- CONFIRM BOOKING -->
       <button
         class="confirm-booking-btn"
         id="confirm-booking"
+        type="button"
       >
         Confirm Booking →
       </button>
