@@ -1,11 +1,34 @@
-export function BookingTracking(): string {
+export function BookingTracking(worker: any): string {
+
+  const workerName =
+    worker?.name || 'Selected Worker'
+
+  const workerSkill =
+    worker?.skill || 'Service Worker'
+
+  const workerInitials =
+    workerName
+      .split(' ')
+      .map((name: string) => name[0])
+      .join('')
+      .slice(0, 2)
+      .toUpperCase()
+
+  const workerCity =
+    worker?.city || 'Your area'
+
+  const workerExperience =
+    worker?.experience || 'Experience not available'
+
+  const verified =
+    worker?.verified
+      ? `<span class="verified">✓</span>`
+      : ''
+
   return `
     <div class="tracking-page">
 
-      <!-- =========================
-           HEADER
-      ========================== -->
-
+      <!-- HEADER -->
       <header class="tracking-header">
 
         <button
@@ -23,10 +46,7 @@ export function BookingTracking(): string {
       </header>
 
 
-      <!-- =========================
-           SUCCESS
-      ========================== -->
-
+      <!-- SUCCESS -->
       <section class="tracking-success">
 
         <div class="success-icon">
@@ -42,14 +62,11 @@ export function BookingTracking(): string {
       </section>
 
 
-      <!-- =========================
-           WORKER
-      ========================== -->
-
+      <!-- SELECTED WORKER -->
       <section class="tracking-worker">
 
         <div class="tracking-worker-photo">
-          RK
+          ${workerInitials}
         </div>
 
         <div class="tracking-worker-details">
@@ -57,24 +74,28 @@ export function BookingTracking(): string {
           <div class="tracking-name">
 
             <h3>
-              Rajesh Kumar
+              ${workerName}
             </h3>
 
-            <span class="verified">
-              ✓
-            </span>
+            ${verified}
 
           </div>
 
           <p>
-            Electrician
+            ${workerSkill}
           </p>
 
           <div class="tracking-rating">
             <span class="rating-star">★</span>
-            4.8
-            <span>(124 reviews)</span>
+            New Worker
+            <span>
+              (No reviews yet)
+            </span>
           </div>
+
+          <small>
+            ${workerExperience} • ${workerCity}
+          </small>
 
         </div>
 
@@ -86,10 +107,7 @@ export function BookingTracking(): string {
       </section>
 
 
-      <!-- =========================
-           LIVE LOCATION
-      ========================== -->
-
+      <!-- LIVE LOCATION -->
       <section class="map-section">
 
         <div class="map-header">
@@ -113,32 +131,23 @@ export function BookingTracking(): string {
         </div>
 
 
-        <!-- MAP -->
-
+        <!-- PROTOTYPE MAP -->
         <div class="fake-map">
-
-          <!-- Roads -->
 
           <div class="map-road road-horizontal-one"></div>
           <div class="map-road road-horizontal-two"></div>
           <div class="map-road road-vertical-one"></div>
           <div class="map-road road-vertical-two"></div>
 
-          <!-- Buildings -->
-
           <div class="map-building building-one"></div>
           <div class="map-building building-two"></div>
           <div class="map-building building-three"></div>
           <div class="map-building building-four"></div>
 
-
-          <!-- Route -->
-
           <div class="map-route-line"></div>
 
 
           <!-- WORKER -->
-
           <div class="map-marker worker-marker">
 
             <div class="marker-pulse"></div>
@@ -148,14 +157,13 @@ export function BookingTracking(): string {
             </div>
 
             <small>
-              Rajesh
+              ${workerName}
             </small>
 
           </div>
 
 
           <!-- CUSTOMER -->
-
           <div class="map-marker customer-marker">
 
             <div class="customer-marker-icon">
@@ -168,8 +176,6 @@ export function BookingTracking(): string {
 
           </div>
 
-
-          <!-- MAP CONTROLS -->
 
           <div class="map-controls">
 
@@ -198,7 +204,6 @@ export function BookingTracking(): string {
 
 
         <!-- LOCATION SUMMARY -->
-
         <div class="location-summary">
 
           <div class="location-item">
@@ -214,7 +219,7 @@ export function BookingTracking(): string {
               </strong>
 
               <p>
-                1.2 km away
+                Location tracking is in prototype mode
               </p>
 
             </div>
@@ -250,10 +255,7 @@ export function BookingTracking(): string {
       </section>
 
 
-      <!-- =========================
-           ARRIVAL
-      ========================== -->
-
+      <!-- ARRIVAL -->
       <section class="arrival-card">
 
         <div class="arrival-main">
@@ -269,8 +271,7 @@ export function BookingTracking(): string {
             </strong>
 
             <p>
-              Expected arrival in
-              <b>10 minutes</b>
+              Expected arrival time will be updated
             </p>
 
           </div>
@@ -279,16 +280,13 @@ export function BookingTracking(): string {
 
 
         <div class="distance-info">
-          1.2 km
+          On the way
         </div>
 
       </section>
 
 
-      <!-- =========================
-           STATUS TIMELINE
-      ========================== -->
-
+      <!-- STATUS TIMELINE -->
       <section class="tracking-status">
 
         <h3>
@@ -297,8 +295,6 @@ export function BookingTracking(): string {
 
 
         <div class="status-timeline">
-
-          <!-- CONFIRMED -->
 
           <div class="timeline-item completed">
 
@@ -321,8 +317,6 @@ export function BookingTracking(): string {
           </div>
 
 
-          <!-- ON THE WAY -->
-
           <div class="timeline-item active">
 
             <div class="timeline-dot">
@@ -336,15 +330,13 @@ export function BookingTracking(): string {
               </strong>
 
               <p>
-                Estimated arrival: 10 minutes
+                Worker is travelling to your location
               </p>
 
             </div>
 
           </div>
 
-
-          <!-- ARRIVED -->
 
           <div class="timeline-item">
 
@@ -367,8 +359,6 @@ export function BookingTracking(): string {
           </div>
 
 
-          <!-- SERVICE -->
-
           <div class="timeline-item">
 
             <div class="timeline-dot">
@@ -389,8 +379,6 @@ export function BookingTracking(): string {
 
           </div>
 
-
-          <!-- COMPLETE -->
 
           <div class="timeline-item">
 
@@ -417,10 +405,7 @@ export function BookingTracking(): string {
       </section>
 
 
-      <!-- =========================
-           BOOKING DETAILS
-      ========================== -->
-
+      <!-- BOOKING DETAILS -->
       <section class="tracking-info">
 
         <div class="tracking-info-header">
@@ -430,7 +415,7 @@ export function BookingTracking(): string {
           </h3>
 
           <span class="booking-id">
-            #SS-10482
+            Booking
           </span>
 
         </div>
@@ -439,24 +424,11 @@ export function BookingTracking(): string {
         <div class="tracking-row">
 
           <span>
-            Date
+            Worker
           </span>
 
           <strong>
-            Today
-          </strong>
-
-        </div>
-
-
-        <div class="tracking-row">
-
-          <span>
-            Time
-          </span>
-
-          <strong>
-            4:00 PM – 6:00 PM
+            ${workerName}
           </strong>
 
         </div>
@@ -469,7 +441,20 @@ export function BookingTracking(): string {
           </span>
 
           <strong>
-            Electrical Repair
+            ${workerSkill}
+          </strong>
+
+        </div>
+
+
+        <div class="tracking-row">
+
+          <span>
+            Location
+          </span>
+
+          <strong>
+            ${workerCity}
           </strong>
 
         </div>
@@ -482,7 +467,7 @@ export function BookingTracking(): string {
           </span>
 
           <strong>
-            Pay after service
+            Selected during booking
           </strong>
 
         </div>
@@ -490,10 +475,7 @@ export function BookingTracking(): string {
       </section>
 
 
-      <!-- =========================
-           CONTACT
-      ========================== -->
-
+      <!-- CONTACT -->
       <div class="contact-buttons">
 
         <button
@@ -516,10 +498,7 @@ export function BookingTracking(): string {
       </div>
 
 
-      <!-- =========================
-           DEMO COMPLETE
-      ========================== -->
-
+      <!-- DEMO COMPLETE -->
       <button
         class="complete-service-btn"
         id="complete-service"
