@@ -1,73 +1,333 @@
-The problem
-Imagine needing a plumber, electrician, cleaner, or daily-wage worker — while skilled workers nearby are looking for work.
+# 🇮🇳 Sehkar Seva
+### Connecting Communities with Trusted Local Service Workers
 
-The need exists. The workers exist. But finding and connecting with each other is not always easy.
-Our idea
-Sehkar Seva aims to bridge this communication gap through a digital platform that brings customers and local service workers together.
+**Sehkar Seva** is a digital service-booking platform designed to connect customers with skilled local workers such as electricians, plumbers, carpenters, cleaners, painters, drivers and other service professionals.
 
-Our goal is to make local services more accessible while helping workers discover opportunities.
-Features
-- Customer and worker experiences — dedicated interfaces for both sides of the platform.
-- Worker registration — a guided, multi-step registration experience.
-- Service categories — browse different types of local services.
-- Multilingual interface — designed with accessibility in mind.
-- Emergency assistance — an emergency assistance feature in the interface.
-Note: Features shown in the interface may have different levels of implementation. Backend, database, and end-to-end functionality should be verified before treating the platform as production-ready.
+The platform aims to simplify the process of finding reliable workers, registering skilled professionals and managing service bookings through a single, user-friendly application.
 
-Application preview
-Add your project screenshots to a folder named screenshots in the repository, then replace the filenames below with the exact image names.
-Landing page	Customer home
-![Sehkar Seva landing page](screenshots/landing-page.png)	![Sehkar Seva customer home](screenshots/customer-home.png)
-Worker registration	Application overview
-![Worker registration](screenshots/worker-registration.png)	![Application preview](screenshots/application-preview.png)
-Technology
-Layer	Technology
-Frontend tooling	Vite
-Frontend language	TypeScript
-Backend runtime	Node.js
-Backend implementation	See the backend/ directory
-The repository also includes public/, src/, and a backend/ directory.
-Run locally
-Prerequisites
-- Node.js and npm
+---
+
+## 🚀 Project Overview
+
+In many communities, skilled workers struggle to find consistent employment, while customers face difficulties finding trustworthy service professionals nearby.
+
+Sehkar Seva addresses this gap by providing a digital platform that connects customers and local workers through location-oriented service discovery, worker profiles and a structured booking process.
+
+The platform is designed around three primary user roles:
+
+- **Customer:** Finds and books local service professionals.
+- **Worker:** Registers and creates a professional service profile.
+- **Admin:** Manages platform operations and worker verification workflows.
+
+---
+
+## ✨ Key Features
+
+### 👤 Customer Module
+- Browse different categories of household and professional services.
+- Discover registered workers based on selected service categories.
+- View worker profiles and professional details.
+- Check worker verification status.
+- Select a worker and proceed with service booking.
+- Choose booking dates and available time slots.
+- Select payment preferences.
+- View booking tracking interface.
+- Access service completion and billing interfaces.
+
+### 👷 Worker Module
+- Multi-step worker registration.
+- Personal and professional information management.
+- Service category selection.
+- Experience and location details.
+- Worker profile creation.
+- Starting service price collection.
+- Worker verification workflow.
+
+### 🛡️ Admin Module
+- Administrative dashboard.
+- Worker management.
+- Verification request interface.
+- Review and management workflows.
+
+### 📍 Booking & Tracking
+- Selected worker information is carried into the booking flow.
+- Booking details interface.
+- Booking status and service progress interface.
+- Map-based tracking prototype.
+
+### 🤖 Additional Platform Capabilities
+- AI-oriented forecasting and service-demand planning concepts.
+- Emergency service interface concepts.
+- Multilingual interface elements.
+
+---
+
+## 🛠️ Technology Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | HTML5, CSS3, TypeScript |
+| Frontend Development Server | Vite |
+| Backend | Node.js |
+| Backend Framework | Express.js |
+| Database | PostgreSQL |
+| Database Integration | Node PostgreSQL (`pg`) |
+| API Communication | REST APIs |
+| Version Control | Git & GitHub |
+
+---
+
+## 🏗️ Application Architecture
+
+```text
+             CUSTOMER / WORKER / ADMIN
+                       |
+                       |
+                  FRONTEND
+               HTML / CSS / TS
+                       |
+                       |
+                  VITE SERVER
+                       |
+                       |
+                  REST API
+                       |
+                       |
+                NODE.JS + EXPRESS
+                       |
+                       |
+                  POSTGRESQL
+                       |
+                       |
+                 WORKER DATA
+```
+
+### How the Application Works
+
+1. A worker registers through the worker registration interface.
+2. Worker information is submitted to the backend.
+3. Express.js processes the registration request.
+4. PostgreSQL stores the worker information.
+5. Customers select a service category.
+6. The frontend requests matching workers from the backend.
+7. The backend retrieves matching workers from PostgreSQL.
+8. Customers select a worker and proceed to booking.
+9. The application displays booking and tracking interfaces.
+
+---
+
+## 📂 Project Structure
+
+```text
+SEHKAR_SEVA/
+│
+├── backend/
+│   ├── server.js
+│   ├── db.js
+│   ├── package.json
+│   └── node_modules/
+│
+├── src/
+│   ├── assets/
+│   │
+│   ├── pages/
+│   │   ├── AvailableWorker.ts
+│   │   ├── BookingDetails.ts
+│   │   ├── BookingTracking.ts
+│   │   ├── FinalBill.ts
+│   │   └── WorkerAuth.ts
+│   │
+│   ├── main.ts
+│   └── style.css
+│
+├── index.html
+├── package.json
+└── README.md
+```
+
+*Note: This is a representative project structure; additional files and modules may exist in the repository.*
+
+---
+
+## ⚙️ Installation & Setup
+
+Follow these instructions to run Sehkar Seva locally.
+
+### Prerequisites
+
+Install the following:
+
+- Node.js
+- npm
+- PostgreSQL
 - Git
-1. Clone the repository
+- Visual Studio Code (recommended)
+
+### 1. Clone the Repository
+
+```bash
 git clone https://github.com/BhavyaSimaiya/SEHKAR_SEVA_-SiH-2026-.git
+```
+
+Navigate into the project:
+
+```bash
 cd SEHKAR_SEVA_-SiH-2026-
-2. Install frontend dependencies
+```
+
+### 2. Install Frontend Dependencies
+
+```bash
 npm install
-3. Start the frontend
-npm run dev
-Open the local address printed in your terminal (Vite commonly uses http://localhost:5173).
-4. Backend setup
-The backend code is in the backend/ directory. Install its dependencies separately:
+```
+
+### 3. Install Backend Dependencies
+
+```bash
 cd backend
 npm install
-Check backend/package.json, backend/server.js, and backend/db.js for the required start command, port, database configuration, and environment variables. Configure any required values locally before starting the backend. Do not commit credentials, API keys, or passwords.
-The frontend and backend may need additional configuration to communicate with each other. Follow the API base URL and database settings used in the project code.
+```
 
-Project structure
-SEHKAR_SEVA_-SiH-2026-/
-├── backend/          # Backend server and database code
-├── public/           # Static assets
-├── src/              # Frontend source code
-├── index.html        # Frontend entry HTML
-├── package.json      # Frontend scripts and dependencies
-├── package-lock.json
-└── tsconfig.json     # TypeScript configuration
-Our vision
-We believe access to work and access to essential services should be simpler. Sehkar Seva is built around the idea of creating a more connected local service ecosystem — one that supports workers and the communities they serve.
-Team
-Built collaboratively by:
-- ZAID ALI
-- DEVSHREE PAREEK
-- DIVYA CHANGANI
-- YASHVI SHAH
-- VARTIKA BHADHANI
-Replace the placeholders with the correct teammate names and GitHub profile links, if available.
-Contributing and feedback
-This project was developed as a collaborative build. Suggestions, feedback, and ideas for improvement are welcome. If you find an issue or have an idea, open a GitHub issue in the repository.
-Repository
-Explore the source code:
+### 4. Configure PostgreSQL
 
-SEHKAR SEVA on GitHub
+- Start PostgreSQL.
+- Create the project database.
+- Configure the database connection in `backend/db.js`.
+- Ensure the required worker table and columns are created.
+
+### 5. Start the Backend
+
+From the backend directory:
+
+```bash
+node server.js
+```
+
+The backend runs at:
+
+```text
+http://localhost:5000
+```
+
+### 6. Start the Frontend
+
+Open a second terminal in the project root:
+
+```bash
+npm run dev
+```
+
+On Windows PowerShell, you can also use:
+
+```powershell
+npm.cmd run dev
+```
+
+The frontend runs at:
+
+```text
+http://localhost:5173/
+```
+
+Open this URL in your browser to access Sehkar Seva.
+
+---
+
+## 🔗 Backend API Endpoints
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/` | Check backend status |
+| GET | `/test-db` | Check database connectivity |
+| POST | `/api/workers/register` | Register a new worker |
+| GET | `/api/workers` | Retrieve registered workers |
+| GET | `/api/workers?service=Carpenter` | Retrieve workers by service category |
+
+### Example Worker Registration Request
+
+```json
+{
+  "name": "Aman Kumar",
+  "phone": "XXXXXXXXXX",
+  "age": 25,
+  "gender": "male",
+  "skill": "Carpenter",
+  "experience": "5",
+  "address": "Jaipur",
+  "city": "Jaipur",
+  "pincode": "302001",
+  "language": "hi"
+}
+```
+
+---
+
+## 🔐 Database
+
+Sehkar Seva uses PostgreSQL to store worker registration information.
+
+The worker data model includes fields such as:
+
+- Worker ID
+- Name
+- Phone
+- Age
+- Gender
+- Skill
+- Experience
+- Address
+- City
+- Pincode
+- Language
+- Verification status
+- Starting service price (where configured)
+
+---
+
+## 🎯 Project Objectives
+
+- Bridge the gap between customers and skilled local workers.
+- Promote digital accessibility for service professionals.
+- Improve the discovery of local service providers.
+- Support employment opportunities for skilled workers.
+- Simplify service booking and management.
+- Encourage transparency through worker profiles and verification workflows.
+
+---
+
+## 🔮 Future Scope
+
+- Real-time GPS-based worker tracking.
+- Integrated online payment gateway.
+- AI-powered worker recommendations.
+- Demand forecasting and service analytics.
+- Advanced multilingual support.
+- Automated worker verification.
+- Customer reviews and ratings.
+- Push notifications and real-time booking updates.
+- Expanded worker and admin dashboards.
+
+---
+
+## 🏆 Project Information
+
+**Project Name:** Sehkar Seva  
+**Event:** Smart India Hackathon (SIH) 2026  
+**Project Category:** Software Development  
+**Repository:** [GitHub – Sehkar Seva](https://github.com/BhavyaSimaiya/SEHKAR_SEVA_-SiH-2026-)
+
+---
+
+## 👥 Team
+
+Developed by the **Sehkar Seva Team** as part of Smart India Hackathon 2026.
+
+---
+
+## 📄 License
+
+A license has not yet been specified. Please add an appropriate `LICENSE` file before distributing the project.
+
+---
+
+**Sehkar Seva — Empowering Skilled Workers, Simplifying Everyday Services. 🇮🇳**
